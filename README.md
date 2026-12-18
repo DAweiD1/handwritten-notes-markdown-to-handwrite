@@ -1,7 +1,10 @@
 # handwritten-notes-markdown-to-handwrite
 
-一个给 Agent 用的 skill：用 [MarkdownToHandwrite](https://github.com/lyc07/MarkdownToHandwrite)
-把 Markdown + LaTeX 排成 **A4 横向三栏、纯白底、公式黑 / note 蓝** 的手写 cheat sheet PDF。
+把 Markdown 笔记和 LaTeX 公式转换成手写风格 PDF 和 PNG。基于 [MarkdownToHandwrite](https://github.com/lyc07/MarkdownToHandwrite)，将三份 Markdown 分别排入 A4 横向页面的三栏，并以蓝色显示注释。
+
+[![MarkdownToHandwrite 字体模式的三栏笔记输出，含中英文和公式特写](examples/rendered-preview.png)](examples/rendered-preview.png)
+
+上图是字体模式的实际输出，使用 [Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) 与 [霞鹜文楷](https://github.com/lxgw/LxgwWenKai)。样例 Markdown 分为[第一栏](examples/column-1.md)、[第二栏](examples/column-2.md)和[第三栏](examples/column-3.md)。
 
 - 正式说明与触发条件：[`SKILL.md`](SKILL.md)
 - 一次踩过的坑与尺寸来源：[`references/recipe.md`](references/recipe.md)
@@ -18,9 +21,11 @@
 python scripts/build_sheet.py \
   --repo /path/to/MarkdownToHandwrite \
   --config templates/config_a4_3col_8.6pt.json \
-  --out /abs/sheet.pdf \
-  col1.md col2.md col3.md
+  --out /abs/notes.pdf --page-number '' \
+  examples/column-1.md examples/column-2.md examples/column-3.md
 ```
+
+复现样图时，复制模板配置并将 `handwriting.sdt_trajectory_enabled` 设为 `false`。将 `font_path` 指向 Kalam Regular，把 `math_font_path` 和 `fallback_font_path` 指向支持中文的霞鹜文楷字体文件。
 
 ## 许可
 
